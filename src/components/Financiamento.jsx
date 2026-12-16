@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Select from './Select.jsx'
 import { brl2, parcela } from '../lib/utils.js'
 
 const PRAZOS = [12, 24, 36, 48, 60]
@@ -19,12 +20,11 @@ export default function Financiamento({ preco }) {
       </label>
       <input type="range" min="0" max={preco} step="1000" value={entrada} onChange={(e) => setEntrada(Number(e.target.value))} aria-label="Entrada" />
       <div className="linha-2">
-        <label>
+        <div className="rotulo">
           Prazo
-          <select value={prazo} onChange={(e) => setPrazo(Number(e.target.value))}>
-            {PRAZOS.map((p) => <option key={p} value={p}>{p}x</option>)}
-          </select>
-        </label>
+          <Select aria-label="Prazo" value={prazo} onChange={(e) => setPrazo(Number(e.target.value))}
+            options={PRAZOS.map((p) => ({ value: String(p), label: `${p}x` }))} />
+        </div>
         <label>
           Juros (% a.m.)
           <input type="number" min="0" max="10" step="0.01" value={taxa} onChange={(e) => setTaxa(Number(e.target.value))} />

@@ -1,4 +1,5 @@
 import { marcas, modelosDe, anos, cambios, itensSerie } from '../data/index.js'
+import Select from './Select.jsx'
 import { FILTROS_VAZIOS } from '../lib/utils.js'
 
 // Componente controlado: o Estoque guarda o estado na URL.
@@ -14,30 +15,18 @@ export default function Filters({ valores, onChange }) {
         Buscar
         <input type="search" placeholder="Marca, modelo ou versão" value={valores.q} onChange={set('q')} />
       </label>
-      <label>
+      <div className="rotulo">
         Marca
-        <select value={valores.marca} onChange={setMarca}>
-          <option value="">Todas</option>
-          {marcas.map((m) => <option key={m}>{m}</option>)}
-        </select>
-      </label>
-      <label>
+        <Select aria-label="Marca" value={valores.marca} onChange={setMarca} placeholder="Todas" options={marcas} />
+      </div>
+      <div className="rotulo">
         Modelo
-        <select value={valores.modelo} onChange={set('modelo')}>
-          <option value="">Todos</option>
-          {modelosDe(valores.marca).map((m) => <option key={m}>{m}</option>)}
-        </select>
-      </label>
+        <Select aria-label="Modelo" value={valores.modelo} onChange={set('modelo')} placeholder="Todos" options={modelosDe(valores.marca)} />
+      </div>
       <fieldset>
         <legend>Ano</legend>
-        <select aria-label="Ano mínimo" value={valores.anoMin} onChange={set('anoMin')}>
-          <option value="">De</option>
-          {anos.map((a) => <option key={a}>{a}</option>)}
-        </select>
-        <select aria-label="Ano máximo" value={valores.anoMax} onChange={set('anoMax')}>
-          <option value="">Até</option>
-          {anos.map((a) => <option key={a}>{a}</option>)}
-        </select>
+        <Select aria-label="Ano mínimo" value={valores.anoMin} onChange={set('anoMin')} placeholder="De" options={anos} />
+        <Select aria-label="Ano máximo" value={valores.anoMax} onChange={set('anoMax')} placeholder="Até" options={anos} />
       </fieldset>
       <fieldset>
         <legend>Preço (R$)</legend>
@@ -49,13 +38,10 @@ export default function Filters({ valores, onChange }) {
         <input type="number" min="0" step="1000" inputMode="numeric" placeholder="De" aria-label="Quilometragem mínima" value={valores.kmMin} onChange={set('kmMin')} />
         <input type="number" min="0" step="1000" inputMode="numeric" placeholder="Até" aria-label="Quilometragem máxima" value={valores.kmMax} onChange={set('kmMax')} />
       </fieldset>
-      <label>
+      <div className="rotulo">
         Câmbio
-        <select value={valores.cambio} onChange={set('cambio')}>
-          <option value="">Todos</option>
-          {cambios.map((c) => <option key={c}>{c}</option>)}
-        </select>
-      </label>
+        <Select aria-label="Câmbio" value={valores.cambio} onChange={set('cambio')} placeholder="Todos" options={cambios} />
+      </div>
       <fieldset className="itens">
         <legend>Itens de série{valores.itens.length > 0 && ` (${valores.itens.length})`}</legend>
         <div className="itens-lista">

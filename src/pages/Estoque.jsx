@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import Filters from '../components/Filters.jsx'
+import Select from '../components/Select.jsx'
 import CarCard from '../components/CarCard.jsx'
 import { carros } from '../data/index.js'
 import { filtrarCarros, filtrosDaUrl, filtrosParaUrl } from '../lib/utils.js'
 
 const ORDENS = {
-  relevancia: { nome: 'Mais relevantes', fn: () => 0 },
+  '': { nome: 'Mais relevantes', fn: () => 0 },
   menorPreco: { nome: 'Menor preço', fn: (a, b) => a.preco - b.preco },
   maiorPreco: { nome: 'Maior preço', fn: (a, b) => b.preco - a.preco },
   menorKm: { nome: 'Menor quilometragem', fn: (a, b) => a.km - b.km },
@@ -17,7 +18,7 @@ const vendidoNoFim = (a, b) => (a.status === 'vendido') - (b.status === 'vendido
 
 export default function Estoque() {
   const [params, setParams] = useSearchParams()
-  const [ordem, setOrdem] = useState('relevancia')
+  const [ordem, setOrdem] = useState('')
   const [painelAberto, setPainelAberto] = useState(false)
   const filtros = filtrosDaUrl(params)
   const lista = filtrarCarros(carros, filtros).sort((a, b) => vendidoNoFim(a, b) || ORDENS[ordem].fn(a, b))
@@ -31,12 +32,11 @@ export default function Estoque() {
           Filtros{ativos > 0 && ` (${ativos})`}
         </button>
         <p>{lista.length} {lista.length === 1 ? 'veículo encontrado' : 'veículos encontrados'}</p>
-        <label className="ordem">
+        <div className="rotulo ordem">
           Ordenar por
-          <select value={ordem} onChange={(e) => setOrdem(e.target.value)}>
-            {Object.entries(ORDENS).map(([k, o]) => <option key={k} value={k}>{o.nome}</option>)}
-          </select>
-        </label>
+          <Select aria-label="Ordenar por" value={ordem} onChange={(e) => setOrdem(e.target.value)}
+            placeholder={ORDENS[''].nome} options={Object.entries(ORDENS).slice(1).map(([value, o]) => ({ value, label: o.nome }))} />
+        </div>
       </div>
       <div className="estoque-grid">
         <aside className={painelAberto ? 'painel aberto' : 'painel'}>
