@@ -31,7 +31,7 @@ export default function Home() {
             <input type="search" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Busque por marca ou modelo" aria-label="Buscar veículo" />
             <button type="submit" className="btn">Buscar</button>
           </form>
-          <Link to="/estoque" className="btn btn-sec">Ver estoque e filtros</Link>
+          <Link to="/estoque" className="btn btn-sec">Ver estoque completo</Link>
         </div>
       </section>
 
