@@ -46,10 +46,9 @@ export default function Filters({ valores, onChange }) {
         <legend>Itens de série{valores.itens.length > 0 && ` (${valores.itens.length})`}</legend>
         <div className="itens-lista">
           {itensSerie.map((item) => (
-            <label key={item} className="check">
-              <input type="checkbox" checked={valores.itens.includes(item)} onChange={() => toggleItem(item)} />
+            <button key={item} type="button" className="tag" aria-pressed={valores.itens.includes(item)} onClick={() => toggleItem(item)}>
               {item}
-            </label>
+            </button>
           ))}
         </div>
       </fieldset>
