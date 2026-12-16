@@ -58,7 +58,11 @@ function Carro({ id }) {
 
   return (
     <div className="container carro">
-      <nav className="breadcrumb"><Link to="/">Início</Link> › <Link to="/estoque">Estoque</Link> › {carro.marca} {carro.modelo}</nav>
+      <nav className="breadcrumb" aria-label="Você está em">
+        <Link to="/">Início</Link>
+        <Link to="/estoque">Estoque</Link>
+        <span aria-current="page">{carro.marca} {carro.modelo}</span>
+      </nav>
 
       <div className="carro-grid">
         <div className="carro-principal">
