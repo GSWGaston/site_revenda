@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Select from './Select.jsx'
+import MoneyInput from './MoneyInput.jsx'
 import { brl2, parcela } from '../lib/utils.js'
 
 const PRAZOS = [12, 24, 36, 48, 60]
@@ -15,8 +16,8 @@ export default function Financiamento({ preco }) {
     <div className="box">
       <h2>Simular financiamento</h2>
       <label>
-        Entrada (R$)
-        <input type="number" min="0" max={preco} step="1000" inputMode="numeric" value={entrada} onChange={(e) => setEntrada(Math.min(Number(e.target.value), preco))} />
+        Entrada
+        <MoneyInput value={entrada} onChange={(v) => setEntrada(Math.min(v || 0, preco))} />
       </label>
       <input type="range" min="0" max={preco} step="5000" value={entrada} onChange={(e) => setEntrada(Number(e.target.value))} aria-label="Entrada" />
       <div className="linha-2">

@@ -1,5 +1,6 @@
 import { marcas, modelosDe, anos, cambios, itensSerie } from '../data/index.js'
 import Select from './Select.jsx'
+import MoneyInput from './MoneyInput.jsx'
 import { FILTROS_VAZIOS } from '../lib/utils.js'
 
 // Componente controlado: o Estoque guarda o estado na URL.
@@ -29,9 +30,9 @@ export default function Filters({ valores, onChange }) {
         <Select aria-label="Ano máximo" value={valores.anoMax} onChange={set('anoMax')} placeholder="Até" options={anos} />
       </fieldset>
       <fieldset>
-        <legend>Preço (R$)</legend>
-        <input type="number" min="0" step="1000" inputMode="numeric" placeholder="De" aria-label="Preço mínimo" value={valores.precoMin} onChange={set('precoMin')} />
-        <input type="number" min="0" step="1000" inputMode="numeric" placeholder="Até" aria-label="Preço máximo" value={valores.precoMax} onChange={set('precoMax')} />
+        <legend>Preço</legend>
+        <MoneyInput placeholder="De" aria-label="Preço mínimo" value={valores.precoMin} onChange={(v) => onChange({ ...valores, precoMin: String(v) })} />
+        <MoneyInput placeholder="Até" aria-label="Preço máximo" value={valores.precoMax} onChange={(v) => onChange({ ...valores, precoMax: String(v) })} />
       </fieldset>
       <fieldset>
         <legend>Quilometragem</legend>

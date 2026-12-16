@@ -1,5 +1,10 @@
 export const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 })
 export const brl2 = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+// Máscara de dinheiro: os dígitos digitados são centavos ("9500000" -> 95000). Sem dígitos -> ''.
+export const reaisDoTexto = (texto) => {
+  const d = texto.replace(/\D/g, '')
+  return d ? Number(d) / 100 : ''
+}
 export const km = (v) => `${v.toLocaleString('pt-BR')} km`
 
 export const STATUS = {

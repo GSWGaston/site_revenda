@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { parcela, statusLoja, filtrarCarros, filtrosDaUrl, filtrosParaUrl, FILTROS_VAZIOS, similares } from './utils.js'
+import { reaisDoTexto, brl2, parcela, statusLoja, filtrarCarros, filtrosDaUrl, filtrosParaUrl, FILTROS_VAZIOS, similares } from './utils.js'
 
 test('parcela pela tabela Price', () => {
   assert.equal(Math.round(parcela(100000, 1, 12) * 100) / 100, 8884.88)
@@ -43,4 +43,11 @@ test('filtros ida e volta pela URL', () => {
 
 test('similares ignora o próprio e vendidos', () => {
   assert.deepEqual(similares(carros[0], carros).map((c) => c.id), [2])
+})
+
+test('máscara de dinheiro', () => {
+  assert.equal(reaisDoTexto('R$ 95.000,00'), 95000)
+  assert.equal(reaisDoTexto('R$ 95.000,005'), 950000.05)
+  assert.equal(reaisDoTexto('R$ '), '')
+  assert.equal(reaisDoTexto(brl2(1234.5)), 1234.5)
 })
