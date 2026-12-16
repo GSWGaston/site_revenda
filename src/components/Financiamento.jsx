@@ -18,7 +18,7 @@ export default function Financiamento({ preco }) {
         Entrada (R$)
         <input type="number" min="0" max={preco} step="1000" inputMode="numeric" value={entrada} onChange={(e) => setEntrada(Math.min(Number(e.target.value), preco))} />
       </label>
-      <input type="range" min="0" max={preco} step="1000" value={entrada} onChange={(e) => setEntrada(Number(e.target.value))} aria-label="Entrada" />
+      <input type="range" min="0" max={preco} step="5000" value={entrada} onChange={(e) => setEntrada(Number(e.target.value))} aria-label="Entrada" />
       <div className="linha-2">
         <div className="rotulo">
           Prazo
