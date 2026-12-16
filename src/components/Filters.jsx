@@ -52,7 +52,7 @@ export default function Filters({ valores, onChange }) {
           ))}
         </div>
       </fieldset>
-      <button type="button" className="btn-link" onClick={() => onChange(FILTROS_VAZIOS)}>Limpar filtros</button>
+      <button type="button" className="btn btn-sec" onClick={() => onChange(FILTROS_VAZIOS)}>Limpar filtros</button>
     </div>
   )
 }
