@@ -49,10 +49,20 @@ export default function Select({ value, onChange, options, placeholder, 'aria-la
 
   return (
     <div className="select" ref={raiz}>
-      <input className={`select-btn ${atual.value ? '' : 'vazio'}`} role="combobox" aria-label={ariaLabel} aria-expanded={aberto} aria-autocomplete="list"
+      <div className="select-campo">
+        <input className={`select-btn ${atual.value ? '' : 'vazio'}`} role="combobox" aria-label={ariaLabel} aria-expanded={aberto} aria-autocomplete="list"
         readOnly={!pesquisavel} value={aberto && pesquisavel ? busca : atual.label} placeholder={atual.label}
         onClick={() => (aberto ? !pesquisavel && setAberto(false) : abrir())} onKeyDown={teclas}
         onChange={(e) => { setBusca(e.target.value); setAtivo(0); setAberto(true) }} />
+      </div>
+      {placeholder && atual.value && (
+        <button type="button" className="select-limpar" aria-label={`Limpar ${ariaLabel ?? 'filtro'}`} title="Limpar"
+          onClick={() => escolher(lista[0])}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M19 3 11.5 10.5M9 9.5l5.5 5.5M8 10l-4 4.5c-.6.7-.5 1.7.2 2.3l2 1.7c.7.6 1.7.5 2.3-.1L13 14.5M6 13.5l4 4M3.5 21H11" />
+          </svg>
+        </button>
+      )}
       {aberto && (
         <div className="select-pop">
           <ul role="listbox">
