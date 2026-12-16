@@ -40,7 +40,7 @@ export default function Estoque() {
       </div>
       <div className="estoque-grid">
         <aside className={painelAberto ? 'painel aberto' : 'painel'}>
-          <Filters layout="lateral" valores={filtros} onChange={(f) => setParams(filtrosParaUrl(f), { replace: true })} />
+          <Filters valores={filtros} onChange={(f) => setParams(filtrosParaUrl(f), { replace: true })} />
           <button className="btn painel-fechar" onClick={() => setPainelAberto(false)}>Ver {lista.length} resultados</button>
         </aside>
         <div className="grid-carros">

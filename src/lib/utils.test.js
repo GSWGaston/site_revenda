@@ -19,9 +19,9 @@ test('status da loja', () => {
 })
 
 const carros = [
-  { id: 1, marca: 'A', modelo: 'X', ano: 2020, preco: 50000, km: 10000, cambio: 'Manual', carroceria: 'Hatch', status: 'disponivel', itens: ['Airbag'] },
-  { id: 2, marca: 'B', modelo: 'Y', ano: 2023, preco: 150000, km: 5000, cambio: 'Automático', carroceria: 'SUV', status: 'disponivel', itens: ['Airbag', 'Teto solar'] },
-  { id: 3, marca: 'A', modelo: 'Z', ano: 2022, preco: 60000, km: 30000, cambio: 'Manual', carroceria: 'Hatch', status: 'vendido', itens: [] },
+  { id: 1, marca: 'A', modelo: 'X', versao: 'Câmbio Automático', ano: 2020, preco: 50000, km: 10000, cambio: 'Manual', carroceria: 'Hatch', status: 'disponivel', itens: ['Airbag'] },
+  { id: 2, marca: 'B', modelo: 'Y', versao: 'Turbo', ano: 2023, preco: 150000, km: 5000, cambio: 'Automático', carroceria: 'SUV', status: 'disponivel', itens: ['Airbag', 'Teto solar'] },
+  { id: 3, marca: 'A', modelo: 'Z', versao: '', ano: 2022, preco: 60000, km: 30000, cambio: 'Manual', carroceria: 'Hatch', status: 'vendido', itens: [] },
 ]
 
 test('filtros', () => {
@@ -31,10 +31,13 @@ test('filtros', () => {
   assert.deepEqual(f({ anoMin: '2021', precoMax: '100000' }), [3])
   assert.deepEqual(f({ itens: ['Teto solar'] }), [2])
   assert.deepEqual(f({ kmMax: '10000', cambio: 'Manual' }), [1])
+  assert.deepEqual(f({ q: '  a automatico ' }), [1])
+  assert.deepEqual(f({ q: 'b TURBO' }), [2])
+  assert.deepEqual(f({ q: 'nada' }), [])
 })
 
 test('filtros ida e volta pela URL', () => {
-  const f = { ...FILTROS_VAZIOS, marca: 'Toyota', itens: ['Teto solar', 'Câmera de ré'] }
+  const f = { ...FILTROS_VAZIOS, q: 'corolla xei', marca: 'Toyota', itens: ['Teto solar', 'Câmera de ré'] }
   assert.deepEqual(filtrosDaUrl(filtrosParaUrl(f)), f)
 })
 

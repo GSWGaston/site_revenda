@@ -8,7 +8,7 @@ export const STATUS = {
   vendido: 'Vendido',
 }
 
-export const FILTROS_VAZIOS = { marca: '', modelo: '', anoMin: '', anoMax: '', precoMin: '', precoMax: '', kmMin: '', kmMax: '', cambio: '', itens: [] }
+export const FILTROS_VAZIOS = { q: '', marca: '', modelo: '', anoMin: '', anoMax: '', precoMin: '', precoMax: '', kmMin: '', kmMax: '', cambio: '', itens: [] }
 
 // Filtros vivem na URL (?marca=Toyota&itens=Teto solar,Câmera de ré) para a busca poder ser compartilhada.
 export function filtrosDaUrl(params) {
@@ -27,11 +27,20 @@ export function filtrosParaUrl(f) {
   return p
 }
 
+const normalizar = (t) => t.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
+
+// Busca livre: todas as palavras precisam aparecer em marca/modelo/versão (sem diferenciar acento e maiúscula).
+const casaTexto = (c, q) => {
+  const alvo = normalizar(`${c.marca} ${c.modelo} ${c.versao}`)
+  return normalizar(q).split(/\s+/).filter(Boolean).every((p) => alvo.includes(p))
+}
+
 const entre = (v, min, max) => (min === '' || v >= Number(min)) && (max === '' || v <= Number(max))
 
 export function filtrarCarros(carros, f) {
   return carros.filter(
     (c) =>
+      casaTexto(c, f.q) &&
       (!f.marca || c.marca === f.marca) &&
       (!f.modelo || c.modelo === f.modelo) &&
       (!f.cambio || c.cambio === f.cambio) &&

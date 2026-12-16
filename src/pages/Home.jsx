@@ -1,15 +1,13 @@
 import { useEffect, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
-import Filters from '../components/Filters.jsx'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Carousel from '../components/Carousel.jsx'
 import CarCard from '../components/CarCard.jsx'
 import LojaInfo from '../components/LojaInfo.jsx'
 import { carros } from '../data/index.js'
 import { loja } from '../data/loja.js'
-import { FILTROS_VAZIOS, filtrosParaUrl } from '../lib/utils.js'
 
 export default function Home() {
-  const [filtros, setFiltros] = useState(FILTROS_VAZIOS)
+  const [busca, setBusca] = useState('')
   const navigate = useNavigate()
   const { hash } = useLocation()
   const destaques = carros.filter((c) => c.destaque && c.status !== 'vendido')
@@ -20,24 +18,21 @@ export default function Home() {
 
   const buscar = (e) => {
     e.preventDefault()
-    navigate(`/estoque?${filtrosParaUrl(filtros)}`)
+    navigate(busca.trim() ? `/estoque?${new URLSearchParams({ q: busca.trim() })}` : '/estoque')
   }
 
   return (
     <>
       <section className="banner">
         <div className="container">
-          <h1>{loja.nome}</h1>
-          <p>{loja.slogan}</p>
+          <p className="banner-sobretitulo">{loja.nome}</p>
+          <h1>{loja.slogan}</h1>
+          <form className="busca" onSubmit={buscar} role="search">
+            <input type="search" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Busque por marca ou modelo" aria-label="Buscar veículo" />
+            <button type="submit" className="btn">Buscar</button>
+          </form>
+          <Link to="/estoque" className="btn btn-sec">Ver estoque e filtros</Link>
         </div>
-      </section>
-
-      <section className="container busca">
-        <form className="busca-box" onSubmit={buscar}>
-          <h2>Encontre seu próximo carro</h2>
-          <Filters valores={filtros} onChange={setFiltros} />
-          <button type="submit" className="btn">Buscar veículos</button>
-        </form>
       </section>
 
       <section className="container secao">

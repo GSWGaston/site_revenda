@@ -1,15 +1,19 @@
 import { marcas, modelosDe, anos, cambios, itensSerie } from '../data/index.js'
 import { FILTROS_VAZIOS } from '../lib/utils.js'
 
-// Componente controlado: quem usa guarda o estado (Home em memória, Estoque na URL).
-export default function Filters({ valores, onChange, layout = 'barra' }) {
+// Componente controlado: o Estoque guarda o estado na URL.
+export default function Filters({ valores, onChange }) {
   const set = (campo) => (e) => onChange({ ...valores, [campo]: e.target.value })
   const setMarca = (e) => onChange({ ...valores, marca: e.target.value, modelo: '' })
   const toggleItem = (item) =>
     onChange({ ...valores, itens: valores.itens.includes(item) ? valores.itens.filter((i) => i !== item) : [...valores.itens, item] })
 
   return (
-    <div className={`filtros filtros-${layout}`}>
+    <div className="filtros">
+      <label>
+        Buscar
+        <input type="search" placeholder="Marca, modelo ou versão" value={valores.q} onChange={set('q')} />
+      </label>
       <label>
         Marca
         <select value={valores.marca} onChange={setMarca}>
@@ -52,8 +56,8 @@ export default function Filters({ valores, onChange, layout = 'barra' }) {
           {cambios.map((c) => <option key={c}>{c}</option>)}
         </select>
       </label>
-      <details className="itens-dropdown" open={layout === 'lateral' ? true : undefined}>
-        <summary>Itens de série{valores.itens.length > 0 && ` (${valores.itens.length})`}</summary>
+      <fieldset className="itens">
+        <legend>Itens de série{valores.itens.length > 0 && ` (${valores.itens.length})`}</legend>
         <div className="itens-lista">
           {itensSerie.map((item) => (
             <label key={item} className="check">
@@ -62,7 +66,7 @@ export default function Filters({ valores, onChange, layout = 'barra' }) {
             </label>
           ))}
         </div>
-      </details>
+      </fieldset>
       <button type="button" className="btn-link" onClick={() => onChange(FILTROS_VAZIOS)}>Limpar filtros</button>
     </div>
   )
