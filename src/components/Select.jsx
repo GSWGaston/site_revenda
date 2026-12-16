@@ -3,9 +3,10 @@ import { useEffect, useRef, useState } from 'react'
 // Substitui <select> no estilo do site. onChange recebe { target: { value } } como o nativo,
 // para quem usa não precisar mudar. options: lista de strings ou { value, label }; placeholder vira a opção de valor ''.
 // Em listas longas o próprio campo vira a pesquisa quando aberto.
-export default function Select({ value, onChange, options, placeholder, 'aria-label': ariaLabel }) {
+export default function Select({ value, onChange, options, placeholder, required, disabled, 'aria-label': ariaLabel }) {
   const lista = [...(placeholder ? [{ value: '', label: placeholder }] : []), ...options.map((o) => (typeof o === 'object' ? o : { value: String(o), label: String(o) }))]
   const [aberto, setAberto] = useState(false)
+  const [acima, setAcima] = useState(false) // abre para cima se não couber embaixo
   const [busca, setBusca] = useState('')
   const [ativo, setAtivo] = useState(0)
   const raiz = useRef(null)
@@ -27,6 +28,7 @@ export default function Select({ value, onChange, options, placeholder, 'aria-la
   const abrir = () => {
     setBusca('')
     setAtivo(Math.max(lista.indexOf(atual), 0))
+    setAcima(window.innerHeight - raiz.current.getBoundingClientRect().bottom < 300)
     setAberto(true)
   }
   const escolher = (o) => {
@@ -53,7 +55,8 @@ export default function Select({ value, onChange, options, placeholder, 'aria-la
         <input className={`select-btn ${atual.value ? '' : 'vazio'}`} role="combobox" aria-label={ariaLabel} aria-expanded={aberto} aria-autocomplete="list"
         readOnly={!pesquisavel} value={aberto && pesquisavel ? busca : atual.label} placeholder={atual.label}
         onClick={() => (aberto ? !pesquisavel && setAberto(false) : abrir())} onKeyDown={teclas}
-        onChange={(e) => { setBusca(e.target.value); setAtivo(0); setAberto(true) }} />
+        disabled={disabled} onChange={(e) => { setBusca(e.target.value); setAtivo(0); setAberto(true) }} />
+        {required && <input className="campo-validacao" tabIndex={-1} aria-hidden="true" required value={value} onChange={() => {}} />}
       </div>
       {placeholder && atual.value && (
         <button type="button" className="select-limpar" aria-label={`Limpar ${ariaLabel ?? 'filtro'}`} title="Limpar"
@@ -64,7 +67,7 @@ export default function Select({ value, onChange, options, placeholder, 'aria-la
         </button>
       )}
       {aberto && (
-        <div className="select-pop">
+        <div className={`select-pop ${acima ? 'acima' : ''}`}>
           <ul role="listbox">
             {visiveis.map((o, i) => (
               <li key={o.value} role="option" aria-selected={o.value === atual.value}

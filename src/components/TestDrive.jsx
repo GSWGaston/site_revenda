@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { loja } from '../data/loja.js'
+import DateInput from './DateInput.jsx'
+import Select from './Select.jsx'
 
 const hojeISO = () => new Date().toLocaleDateString('sv-SE') // AAAA-MM-DD no fuso local
 
@@ -7,6 +9,7 @@ const hojeISO = () => new Date().toLocaleDateString('sv-SE') // AAAA-MM-DD no fu
 export default function TestDrive({ carro }) {
   const [enviado, setEnviado] = useState(false)
   const [data, setData] = useState('')
+  const [hora, setHora] = useState('')
   const dia = data ? loja.horarios[new Date(`${data}T12:00`).getDay()] : null
   const horas = dia ? horasEntre(dia.abre, dia.fecha) : []
 
@@ -29,14 +32,16 @@ export default function TestDrive({ carro }) {
       <label>Telefone<input required type="tel" autoComplete="tel" placeholder="(00) 00000-0000" /></label>
       <label>E-mail<input type="email" autoComplete="email" /></label>
       <div className="linha-2">
-        <label>Data<input required type="date" min={hojeISO()} value={data} onChange={(e) => setData(e.target.value)} /></label>
-        <label>
+        <div className="rotulo">
+          Data
+          <DateInput aria-label="Data" required min={hojeISO()} value={data} onChange={(d) => { setData(d); setHora('') }}
+            desabilitado={(d) => !loja.horarios[d.getDay()]} />
+        </div>
+        <div className="rotulo">
           Horário
-          <select required disabled={!horas.length}>
-            <option value="">{data && !dia ? 'Loja fechada' : 'Escolha'}</option>
-            {horas.map((h) => <option key={h}>{h}</option>)}
-          </select>
-        </label>
+          <Select aria-label="Horário" required disabled={!horas.length} value={hora} onChange={(e) => setHora(e.target.value)}
+            placeholder={data ? 'Escolha' : 'Escolha a data'} options={horas} />
+        </div>
       </div>
       <button className="btn" type="submit">Solicitar agendamento</button>
     </form>

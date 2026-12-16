@@ -80,11 +80,32 @@ fieldset legend { grid-column: 1 / -1; padding: 0; margin-bottom: .3rem; }
 .select-btn[aria-expanded='true'] { cursor: text; }
 .select-btn[readonly] { cursor: pointer; }
 .select-pop { position: absolute; z-index: 60; top: calc(100% + 4px); left: 0; min-width: 100%; width: max-content; max-width: 320px; background: var(--cor-card); border: 1px solid var(--cor-borda); border-radius: var(--raio); box-shadow: var(--sombra); padding: .4rem; }
+.select-pop.acima { top: auto; bottom: calc(100% + 4px); }
 .select-pop ul { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--cor-borda) transparent; outline: none; }
 .select-op { padding: .55rem .7rem; border-radius: 4px; cursor: pointer; font-size: .95rem; font-weight: 600; letter-spacing: normal; text-transform: none; color: var(--cor-texto); }
 .select-op.ativo { background: var(--cor-campo); }
 .select-op[aria-selected='true'] { color: var(--cor-primaria); background: #c9a24b1f; }
 .select-nada { padding: .55rem .7rem; color: var(--cor-suave); font-size: .9rem; text-transform: none; letter-spacing: normal; }
+
+/* Campo invisível que só serve para a validação "obrigatório" do formulário */
+.campo-validacao { position: absolute; inset: auto 0 0; height: 1px; opacity: 0; pointer-events: none; padding: 0; border: 0; }
+.select-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Calendário */
+.data-campo::after { width: 1rem; height: 1rem; border: 0; transform: translateY(-50%); background: var(--cor-suave);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E") center / contain no-repeat; }
+.calendario { text-transform: none; letter-spacing: normal; width: 280px; max-width: none; padding: .75rem; }
+.cal-topo { display: flex; align-items: center; justify-content: space-between; margin-bottom: .5rem; }
+.cal-topo strong { font-size: .95rem; letter-spacing: normal; color: var(--cor-texto); }
+.cal-topo button { width: 32px; height: 32px; border: 1px solid var(--cor-borda); border-radius: 50%; background: none; color: var(--cor-primaria); font-size: 1.2rem; cursor: pointer; }
+.cal-topo button:disabled { opacity: .3; cursor: default; }
+.cal-grade { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+.cal-sem { font-size: .7rem; color: var(--cor-suave); padding: .3rem 0; }
+.cal-grade button { aspect-ratio: 1; border: 1px solid transparent; border-radius: 6px; background: none; color: var(--cor-texto); font: inherit; font-size: .9rem; letter-spacing: normal; cursor: pointer; }
+.cal-grade button:hover:not(:disabled) { background: var(--cor-campo); }
+.cal-grade button:disabled { color: #4a4c50; cursor: default; }
+.cal-grade .cal-hoje { border-color: var(--cor-borda); }
+.cal-grade button[aria-pressed='true'] { background: var(--cor-primaria); color: var(--cor-sobre-primaria); font-weight: 700; }
 
 /* Filtros (página de estoque) */
 .filtros { display: grid; gap: 1.1rem; }
@@ -169,7 +190,7 @@ fieldset legend { grid-column: 1 / -1; padding: 0; margin-bottom: .3rem; }
 .miniaturas button.ativa { border-color: var(--cor-primaria); }
 .carro-titulo h1 { margin: .6rem 0 .3rem; font-size: clamp(1.6rem, 3vw, 2.3rem); }
 .carro-preco { font-size: 2.1rem; font-weight: 700; color: var(--cor-primaria); margin: 0; }
-.carro-lateral { display: grid; gap: 1.25rem; position: sticky; top: 84px; }
+.carro-lateral { display: grid; gap: 1.25rem; position: sticky; top: 84px; z-index: 5; }
 .box { background: var(--cor-card); border: 1px solid var(--cor-borda); border-radius: var(--raio); padding: 1.4rem; display: grid; gap: .9rem; }
 .box h2 { margin: 0; font-size: 1.3rem; }
 .linha-2 { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
